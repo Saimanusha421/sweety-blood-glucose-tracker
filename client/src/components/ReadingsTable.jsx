@@ -28,16 +28,18 @@ export default function ReadingsTable({ readings, onEdit, onDelete, editingId })
               <td>{r.slotLabel}</td>
               <td className="num">{r.value}</td>
               <td className="actions">
-                <button type="button" className="btn btn-small" onClick={() => onEdit(r)}>
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-small btn-danger"
-                  onClick={() => onDelete(r)}
-                >
-                  Delete
-                </button>
+                <div className="row-actions">
+                  <button type="button" className="btn btn-small" onClick={() => onEdit(r)}>
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-small btn-danger"
+                    onClick={() => onDelete(r)}
+                  >
+                    Delete
+                  </button>
+                </div>
               </td>
             </tr>
           ))}

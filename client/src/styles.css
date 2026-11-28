@@ -282,8 +282,7 @@ th {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
-td.actions {
-  text-align: right;
+.row-actions {
   display: flex;
   gap: 0.4rem;
   justify-content: flex-end;
@@ -358,12 +357,13 @@ tr.row-editing {
 }
 .stat dd {
   margin: 0.1rem 0 0;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .unit {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--muted);
 }
