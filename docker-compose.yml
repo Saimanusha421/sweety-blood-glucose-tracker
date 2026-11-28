@@ -1,0 +1,26 @@
+# Starts PostgreSQL for local development:   docker compose up -d
+# Creates two databases: `sweety` (the app) and `sweety_test` (automated tests).
+# Credentials match .env.example, so no extra configuration is needed.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sweety-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sweety
+      POSTGRES_PASSWORD: sweety
+      POSTGRES_DB: sweety
+    ports:
+      - '5432:5432'
+    volumes:
+      - sweety-data:/var/lib/postgresql/data
+      # Runs once, the first time the volume is created.
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sweety -d sweety']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  sweety-data:
