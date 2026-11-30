@@ -105,8 +105,8 @@ For a locally installed PostgreSQL instance using port `5432`, update `DATABASE_
 cp .env.example server/.env
 ```
 
-Then open `server/.env` and set a real `JWT_SECRET` (the file shows a command to generate one). The database URLs already match the Docker / Option B setup above.
-
+For Docker, keep the default database URLs using port 5433.
+For locally installed PostgreSQL, change both database URLs to use port 5432.
 ### 4. Install dependencies
 
 ```bash
