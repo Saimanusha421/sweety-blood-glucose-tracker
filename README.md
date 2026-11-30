@@ -73,7 +73,7 @@ sweety/
 ### 1. Get the code
 
 ```bash
-git clone <your-repo-url> sweety
+git clone https://github.com/Saimanusha421/sweety-blood-glucose-tracker.git sweety
 cd sweety
 ```
 
@@ -85,6 +85,8 @@ cd sweety
 docker compose up -d
 ```
 
+Docker PostgreSQL uses host port `5433`. The default database URLs in `.env.example` are already configured for this port.
+
 **Option B – PostgreSQL already installed locally.** Create a user and two databases (one for the app, one for tests):
 
 ```bash
@@ -92,6 +94,8 @@ psql -U postgres -c "CREATE ROLE sweety LOGIN PASSWORD 'sweety';"
 psql -U postgres -c "CREATE DATABASE sweety OWNER sweety;"
 psql -U postgres -c "CREATE DATABASE sweety_test OWNER sweety;"
 ```
+
+For a locally installed PostgreSQL instance using port `5432`, update `DATABASE_URL` and `TEST_DATABASE_URL` in `server/.env` to use port `5432` instead of `5433`.
 
 ### 3. Configure environment variables
 
