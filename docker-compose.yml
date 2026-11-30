@@ -11,7 +11,7 @@ services:
       POSTGRES_PASSWORD: sweety
       POSTGRES_DB: sweety
     ports:
-      - '5432:5432'
+      - '5433:5432'
     volumes:
       - sweety-data:/var/lib/postgresql/data
       # Runs once, the first time the volume is created.
